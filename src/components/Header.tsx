@@ -36,22 +36,24 @@ export const Header = () => {
       {/* Main Header (Logo & CTA) */}
       <div className="bg-white py-4 px-4 md:px-8 border-b">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link href="/" className="flex items-center gap-2">
-            <Image 
-              src={logoUrl}
-              alt="Aqua Safe Water Technologies Logo"
-              width={180}
-              height={60}
-              className="h-12 w-auto object-contain"
-              priority
-            />
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <Image 
+                src={logoUrl}
+                alt="Aqua Safe Water Technologies Logo"
+                width={60}
+                height={60}
+                className="h-12 w-auto object-contain"
+                priority
+              />
+            </div>
+            <div className="flex flex-col leading-[1.1]">
+              <span className="text-xl md:text-2xl font-headline font-black text-primary tracking-tight">AQUA SAFE</span>
+              <span className="text-[9px] md:text-[10px] font-bold text-muted-foreground uppercase tracking-[0.25em]">WATER TECHNOLOGIES</span>
+            </div>
           </Link>
           <div className="hidden lg:flex items-center gap-6">
-             <div className="text-right">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Global Support</p>
-                <p className="text-sm font-bold text-primary">Technical Excellence</p>
-             </div>
-             <Button className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold shadow-lg shadow-cta/20 rounded-md px-8">
+             <Button className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold shadow-lg shadow-cta/20 rounded-sm px-8">
                 <Quote className="w-4 h-4 mr-2" />
                 GET A QUOTE
              </Button>
@@ -68,7 +70,7 @@ export const Header = () => {
       {/* Sticky Navigation */}
       <nav className={cn(
         "hidden lg:block w-full transition-all duration-300",
-        isScrolled ? "fixed top-0 shadow-xl bg-white/90 backdrop-blur-md" : "bg-primary relative"
+        isScrolled ? "fixed top-0 shadow-xl bg-white/95 backdrop-blur-md" : "bg-primary relative"
       )}>
         <div className="max-w-7xl mx-auto px-8">
           <ul className="flex items-center justify-between">
@@ -77,9 +79,9 @@ export const Header = () => {
                 <Link 
                   href={link.href}
                   className={cn(
-                    "block py-4 px-2 text-sm font-bold tracking-wide transition-all border-b-2 border-transparent",
+                    "block py-4 px-2 text-xs font-bold tracking-widest transition-all border-b-2 border-transparent",
                     isScrolled 
-                      ? "text-primary hover:text-secondary border-primary/20" 
+                      ? "text-primary hover:text-secondary" 
                       : "text-white hover:text-accent hover:border-white/50"
                   )}
                 >
@@ -113,7 +115,7 @@ export const Header = () => {
               </li>
             ))}
             <li>
-              <Button className="w-full bg-cta text-cta-foreground font-bold h-12 text-lg rounded-md">
+              <Button className="w-full bg-cta text-cta-foreground font-bold h-12 text-lg rounded-sm">
                 GET A QUOTE
               </Button>
             </li>

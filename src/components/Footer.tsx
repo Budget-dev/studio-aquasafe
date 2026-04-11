@@ -15,15 +15,19 @@ export const Footer = () => {
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
         {/* Brand Column */}
         <div className="space-y-6">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="bg-white p-2 rounded-sm">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="bg-white p-1 rounded-sm">
               <Image 
                 src={logoUrl}
                 alt="Aqua Safe Water Technologies Logo"
-                width={150}
+                width={50}
                 height={50}
                 className="h-10 w-auto object-contain"
               />
+            </div>
+            <div className="flex flex-col leading-[1.1]">
+              <span className="text-lg font-headline font-black text-white tracking-tight">AQUA SAFE</span>
+              <span className="text-[8px] font-bold text-white/50 uppercase tracking-[0.2em]">WATER TECHNOLOGIES</span>
             </div>
           </Link>
           <p className="text-white/60 text-sm leading-relaxed italic">
