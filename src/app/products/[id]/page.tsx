@@ -21,8 +21,7 @@ import {
   Package,
   Droplets,
   Settings,
-  Info,
-  Play
+  Info
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
@@ -111,6 +110,10 @@ export default function ProductDetailsPage() {
 
   const product = (productData as any)[id as string] || productData['zen-x-super'];
   const mainImage = PlaceHolderImages.find(img => img.id === product.imageKey);
+  
+  // Get other product images for the gallery
+  const galleryImages = PlaceHolderImages.filter(img => img.id !== product.imageKey && ['zen-x-super', 'royal-pearl', 'proton-cloud', 'magna-max'].includes(img.id));
+  const videoUrl = "https://1234567890.sirv.com/456378_Water_Lake_1920x1080.mp4";
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -124,14 +127,14 @@ export default function ProductDetailsPage() {
             <Card className="border-none shadow-none bg-white p-4 rounded-sm">
               {sidebarMenu.map((group, idx) => (
                 <div key={idx} className="mb-6">
-                  <h5 className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-3 px-2 flex justify-between items-center">
+                  <h5 className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-3 px-2 flex justify-between items-center text-primary">
                     {group.title} <ChevronLeft className="w-3 h-3 rotate-180" />
                   </h5>
                   <ul className="space-y-1">
                     {group.items.map((item, i) => (
                       <li key={i}>
                         <button className={cn(
-                          "w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-sm transition-colors",
+                          "w-full flex items-center gap-3 px-3 py-2 text-xs font-bold uppercase tracking-wider rounded-sm transition-colors",
                           item.active ? "bg-primary text-white" : "text-foreground hover:bg-muted"
                         )}>
                           <item.icon className="w-4 h-4" />
@@ -147,7 +150,7 @@ export default function ProductDetailsPage() {
 
           {/* Main Content */}
           <main className="flex-1 space-y-8">
-            <Link href="/" className="inline-flex items-center text-primary text-sm font-bold hover:underline mb-2">
+            <Link href="/" className="inline-flex items-center text-primary text-xs font-bold uppercase tracking-widest hover:underline mb-2">
               <ChevronLeft className="w-4 h-4 mr-1" /> Back to Catalog
             </Link>
 
@@ -161,16 +164,17 @@ export default function ProductDetailsPage() {
                       alt={product.name}
                       fill
                       className="object-contain"
+                      priority
                     />
                   </div>
                 </Card>
                 
                 {/* Thumbnails */}
                 <div className="grid grid-cols-4 gap-4">
-                  {[1, 2, 3, 4].map((i) => (
+                  {[mainImage, ...galleryImages].slice(0, 4).map((img, i) => (
                     <Card key={i} className="border-none shadow-none bg-white rounded-sm aspect-square p-2 cursor-pointer hover:ring-2 ring-primary transition-all">
                        <div className="relative w-full h-full opacity-60">
-                         <Image src={mainImage?.imageUrl || ''} alt="thumbnail" fill className="object-contain" />
+                         {img && <Image src={img.imageUrl} alt="thumbnail" fill className="object-contain" />}
                        </div>
                     </Card>
                   ))}
@@ -180,24 +184,24 @@ export default function ProductDetailsPage() {
               {/* Product Actions & Info */}
               <div className="xl:col-span-5 space-y-6">
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest">
+                  <div className="flex items-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest">
                     <Droplets className="w-3 h-3" /> Industrial Solutions
                   </div>
-                  <h1 className="text-3xl font-headline font-black text-foreground tracking-tight">
+                  <h1 className="text-3xl font-headline font-black text-foreground tracking-tight uppercase">
                     {product.name}
                   </h1>
                 </div>
 
                 <div className="space-y-1">
                   <p className="text-3xl font-black text-primary">₹{product.price}</p>
-                  <p className="text-xs text-green-600 font-bold uppercase">Inclusive of all taxes</p>
+                  <p className="text-[10px] text-green-600 font-bold uppercase tracking-widest">Inclusive of all taxes</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded-sm shadow-xl shadow-primary/20">
+                  <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded-none shadow-xl shadow-primary/20 uppercase tracking-widest">
                     BUY NOW
                   </Button>
-                  <Button variant="outline" className="flex-1 border-primary/20 hover:bg-primary/5 text-primary font-bold h-14 rounded-sm">
+                  <Button variant="outline" className="flex-1 border-primary/20 hover:bg-primary/5 text-primary font-bold h-14 rounded-none uppercase tracking-widest">
                     <ShoppingCart className="mr-2 w-4 h-4" /> ADD TO CART
                   </Button>
                 </div>
@@ -205,28 +209,28 @@ export default function ProductDetailsPage() {
                 <Separator className="bg-border/50" />
 
                 <div className="space-y-4">
-                  <h4 className="font-bold text-sm uppercase tracking-wider">Product Description</h4>
-                  <div className="bg-white p-6 rounded-sm space-y-4 shadow-sm">
+                  <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Product Description</h4>
+                  <div className="bg-white p-6 rounded-sm space-y-4 shadow-sm border border-accent/10">
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {product.description}
                     </p>
-                    <p className="text-sm font-bold text-foreground">
+                    <p className="text-sm font-bold text-foreground uppercase tracking-tight">
                       Designed for engineered excellence.
                     </p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
+                    <p className="text-[10px] text-muted-foreground leading-relaxed uppercase font-medium">
                       All Aqua Safe systems undergo rigorous 48-hour pressure testing and ISO certification protocols before shipment.
                     </p>
                   </div>
                 </div>
 
                 <div className="space-y-4 pt-2">
-                  <h4 className="font-bold text-sm uppercase tracking-wider">Specifications</h4>
-                  <Card className="border-none shadow-sm rounded-sm overflow-hidden bg-white">
+                  <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Specifications</h4>
+                  <Card className="border-none shadow-sm rounded-none overflow-hidden bg-white">
                     <div className="divide-y divide-border/30">
                       {product.specs.map((spec: any, i: number) => (
-                        <div key={i} className="grid grid-cols-2 p-4 text-sm">
-                          <span className="text-muted-foreground font-medium">{spec.label}</span>
-                          <span className="text-foreground font-bold">{spec.value}</span>
+                        <div key={i} className="grid grid-cols-2 p-4 text-xs font-bold uppercase tracking-wider">
+                          <span className="text-muted-foreground">{spec.label}</span>
+                          <span className="text-foreground">{spec.value}</span>
                         </div>
                       ))}
                     </div>
@@ -235,7 +239,7 @@ export default function ProductDetailsPage() {
               </div>
             </div>
 
-            {/* Product Media Section - Video and Extra Images */}
+            {/* Product Media Section - Official Video and Gallery */}
             <div className="pt-12 space-y-12">
               <div className="space-y-6">
                 <h3 className="text-2xl font-headline font-black uppercase tracking-tight text-foreground border-l-4 border-primary pl-4">
@@ -243,34 +247,34 @@ export default function ProductDetailsPage() {
                 </h3>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {/* Video Section */}
-                  <Card className="relative aspect-video rounded-sm overflow-hidden bg-zinc-900 flex items-center justify-center group cursor-pointer border-none">
-                    <Image 
-                      src="https://picsum.photos/seed/productvideo/1200/800"
-                      alt="Product Video Preview"
-                      fill
-                      className="object-cover opacity-50 transition-transform duration-700 group-hover:scale-105"
-                      data-ai-hint="industrial factory"
-                    />
-                    <div className="relative z-10 w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 group-hover:scale-110 transition-transform">
-                      <Play className="text-white w-8 h-8 fill-current ml-1" />
-                    </div>
-                    <div className="absolute bottom-4 left-4 z-10">
-                      <Badge className="bg-primary text-white rounded-none font-bold uppercase text-[10px]">Video Demonstration</Badge>
-                    </div>
+                  <Card className="relative aspect-video rounded-none overflow-hidden bg-zinc-900 border-none shadow-2xl">
+                    <video 
+                      className="w-full h-full object-cover"
+                      controls
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                    >
+                      <source src={videoUrl} type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
                   </Card>
 
                   {/* Additional Images / Technical Views */}
                   <div className="grid grid-cols-2 gap-4">
-                    {[1, 2, 3, 4].map((i) => (
-                      <Card key={i} className="relative aspect-square rounded-sm overflow-hidden border-none bg-white p-4 shadow-sm group">
+                    {galleryImages.map((img, i) => (
+                      <Card key={i} className="relative aspect-square rounded-none overflow-hidden border-none bg-white p-4 shadow-sm group">
                         <Image 
-                          src={`https://picsum.photos/seed/view-${i}/600/600`}
+                          src={img.imageUrl}
                           alt={`Technical View ${i}`}
                           fill
                           className="object-contain p-4 group-hover:scale-110 transition-transform duration-500"
-                          data-ai-hint="technical equipment"
                         />
                         <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <Badge className="bg-primary/90 rounded-none text-[8px] uppercase tracking-widest font-bold">View Model</Badge>
+                        </div>
                       </Card>
                     ))}
                   </div>
@@ -279,26 +283,26 @@ export default function ProductDetailsPage() {
 
               {/* Manufacturing Details Strip */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="p-6 bg-white border-none rounded-sm shadow-sm space-y-3">
-                   <div className="w-10 h-10 bg-primary/10 rounded-sm flex items-center justify-center">
+                <Card className="p-6 bg-white border-none rounded-none shadow-sm space-y-3 border-l-2 border-primary">
+                   <div className="w-10 h-10 bg-primary/10 rounded-none flex items-center justify-center">
                      <ShieldCheck className="text-primary w-5 h-5" />
                    </div>
-                   <h5 className="font-black text-sm uppercase tracking-wider">Quality Certified</h5>
-                   <p className="text-xs text-muted-foreground">Certified ISO 9001:2015 standards for industrial excellence and safety.</p>
+                   <h5 className="font-black text-xs uppercase tracking-[0.2em] text-primary">Quality Certified</h5>
+                   <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed">Certified ISO 9001:2015 standards for industrial excellence and safety.</p>
                 </Card>
-                <Card className="p-6 bg-white border-none rounded-sm shadow-sm space-y-3">
-                   <div className="w-10 h-10 bg-primary/10 rounded-sm flex items-center justify-center">
+                <Card className="p-6 bg-white border-none rounded-none shadow-sm space-y-3 border-l-2 border-primary">
+                   <div className="w-10 h-10 bg-primary/10 rounded-none flex items-center justify-center">
                      <Settings className="text-primary w-5 h-5" />
                    </div>
-                   <h5 className="font-black text-sm uppercase tracking-wider">Precision Engineering</h5>
-                   <p className="text-xs text-muted-foreground">Manufactured using state-of-the-art CNC machinery for zero-defect output.</p>
+                   <h5 className="font-black text-xs uppercase tracking-[0.2em] text-primary">Precision Engineering</h5>
+                   <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed">Manufactured using state-of-the-art CNC machinery for zero-defect output.</p>
                 </Card>
-                <Card className="p-6 bg-white border-none rounded-sm shadow-sm space-y-3">
-                   <div className="w-10 h-10 bg-primary/10 rounded-sm flex items-center justify-center">
+                <Card className="p-6 bg-white border-none rounded-none shadow-sm space-y-3 border-l-2 border-primary">
+                   <div className="w-10 h-10 bg-primary/10 rounded-none flex items-center justify-center">
                      <Package className="text-primary w-5 h-5" />
                    </div>
-                   <h5 className="font-black text-sm uppercase tracking-wider">Safe Transit</h5>
-                   <p className="text-xs text-muted-foreground">Premium industrial packaging ensures your system arrives in perfect condition.</p>
+                   <h5 className="font-black text-xs uppercase tracking-[0.2em] text-primary">Safe Transit</h5>
+                   <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed">Premium industrial packaging ensures your system arrives in perfect condition.</p>
                 </Card>
               </div>
             </div>
