@@ -27,10 +27,6 @@ export const Hero = () => {
 
       <div className="container mx-auto px-6 lg:px-12 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
         <div className="animate-fade-in-up space-y-8">
-          <div className="inline-block bg-accent/20 text-accent border border-accent/30 px-4 py-1 rounded-md text-sm font-semibold tracking-wider uppercase">
-            #1 RO PLANT MANUFACTURER IN INDIA
-          </div>
-          
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-extrabold text-white leading-tight">
             Advanced <span className="text-secondary">Water Solutions</span> for a Thriving Future.
           </h1>
