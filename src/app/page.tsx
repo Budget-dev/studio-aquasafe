@@ -1,6 +1,6 @@
-
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
+import { Logos3 } from '@/components/blocks/logos3';
 import { FeaturedProducts } from '@/components/FeaturedProducts';
 import { SolutionsStrip } from '@/components/SolutionsStrip';
 import { StatsCounter } from '@/components/StatsCounter';
@@ -9,37 +9,75 @@ import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import { Droplets, Shield, Globe, Award } from 'lucide-react';
 
+const clientLogos = {
+  heading: "Trusted by Global Water Leaders",
+  logos: [
+    {
+      id: "logo-1",
+      description: "HYDRO PURE",
+      image: "https://www.shadcnblocks.com/images/block/logos/astro.svg",
+    },
+    {
+      id: "logo-2",
+      description: "OCEANIC FLOW",
+      image: "https://www.shadcnblocks.com/images/block/logos/figma.svg",
+    },
+    {
+      id: "logo-3",
+      description: "AQUA SYSTEMS",
+      image: "https://www.shadcnblocks.com/images/block/logos/nextjs.svg",
+    },
+    {
+      id: "logo-4",
+      description: "BLUE WAVE",
+      image: "https://www.shadcnblocks.com/images/block/logos/supabase.svg",
+    },
+    {
+      id: "logo-5",
+      description: "CRYSTAL TECH",
+      image: "https://www.shadcnblocks.com/images/block/logos/vercel.svg",
+    },
+    {
+      id: "logo-6",
+      description: "ECO WATER",
+      image: "https://www.shadcnblocks.com/images/block/logos/tailwind.svg",
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main className="min-h-screen pt-[72px] md:pt-[84px]">
       <Header />
       <Hero />
       
-      <FeaturedProducts />
+      <Logos3 {...clientLogos} />
 
       {/* Features Strip */}
-      <section className="bg-white py-12 border-y border-accent/20">
+      <section className="bg-white py-12 border-b border-accent/20">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { icon: Droplets, title: 'Clean Mission', desc: 'Water for all' },
-              { icon: Shield, title: 'Quality First', desc: 'ISO Certified' },
-              { icon: Award, title: 'Top Mfr', desc: 'India Leader' },
-              { icon: Globe, title: 'Cost Effective', desc: 'Global Reach' },
+              { icon: Droplets, title: 'clean mission', desc: 'water for all' },
+              { icon: Shield, title: 'quality first', desc: 'iso certified' },
+              { icon: Award, title: 'top mfr', desc: 'india leader' },
+              { icon: Globe, title: 'cost effective', desc: 'global reach' },
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-4 group">
-                <div className="bg-accent/10 p-3 rounded-sm group-hover:bg-primary/20 transition-colors">
+                <div className="bg-primary/5 p-3 rounded-sm group-hover:bg-primary/10 transition-colors">
                   <item.icon className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm">{item.title}</h4>
-                  <p className="text-xs text-muted-foreground">{item.desc}</p>
+                  <h4 className="font-bold text-xs uppercase tracking-tight">{item.title}</h4>
+                  <p className="text-[10px] text-muted-foreground uppercase">{item.desc}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      <FeaturedProducts />
 
       <SolutionsStrip />
       
@@ -60,28 +98,10 @@ export default function Home() {
              With over 25 years of experience, we provide engineering excellence that transforms the future of water purification.
            </p>
            <div className="flex justify-center gap-4">
-              <button className="bg-cta text-cta-foreground font-bold px-10 py-4 rounded-sm shadow-2xl hover:bg-cta/90 transition-all text-lg">
+              <button className="bg-cta text-cta-foreground font-bold px-10 py-4 rounded-sm shadow-2xl hover:bg-cta/90 transition-all text-lg uppercase">
                 GET A QUOTE
               </button>
            </div>
-        </div>
-      </section>
-
-      {/* Clients Section Placeholder */}
-      <section id="clients" className="py-24 bg-white">
-        <div className="container mx-auto px-6 text-center space-y-8">
-           <div className="space-y-4">
-              <h2 className="text-secondary font-bold tracking-widest text-sm uppercase">Global Partnerships</h2>
-              <h3 className="text-4xl md:text-5xl font-headline font-extrabold text-foreground">Our Clients</h3>
-           </div>
-           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 opacity-40">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="h-20 bg-muted rounded-sm flex items-center justify-center font-bold text-muted-foreground grayscale hover:grayscale-0 transition-all cursor-not-allowed">
-                  LOGO {i}
-                </div>
-              ))}
-           </div>
-           <p className="text-muted-foreground italic">Over 10,000 satisfied customers across various industries.</p>
         </div>
       </section>
 
