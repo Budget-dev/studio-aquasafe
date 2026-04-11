@@ -15,31 +15,31 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const navLinks = [
-  { name: 'HOME', href: '#home' },
-  { name: 'OUR PROFILE', href: '#profile' },
+  { name: 'HOME', href: '/' },
+  { name: 'OUR PROFILE', href: '/about' },
   { 
     name: 'PRODUCTS', 
-    href: '#products',
+    href: '/#products',
     subLinks: [
-      { name: 'Domestic Products', href: '#products' },
-      { name: 'Commercial Products', href: '#products' },
-      { name: 'Spares and Components', href: '#products' },
-      { name: 'Filters and Chemicals', href: '#products' },
+      { name: 'Domestic Products', href: '/#products' },
+      { name: 'Commercial Products', href: '/#products' },
+      { name: 'Spares and Components', href: '/#products' },
+      { name: 'Filters and Chemicals', href: '/#products' },
     ]
   },
-  { name: 'KNOWLEDGE CENTER', href: '#advisor' },
-  { name: 'CLIENTS', href: '#clients' },
+  { name: 'KNOWLEDGE CENTER', href: '/#advisor' },
+  { name: 'CLIENTS', href: '/#clients' },
   { 
     name: 'RESOURCES', 
-    href: '#contact',
+    href: '/contact',
     subLinks: [
-      { name: 'News and Events', href: '#contact' },
-      { name: 'FAQs', href: '#contact' },
-      { name: 'Gallery', href: '#contact' },
-      { name: 'Testimonials', href: '#contact' },
+      { name: 'News and Events', href: '/contact' },
+      { name: 'FAQs', href: '/contact' },
+      { name: 'Terms of Service', href: '/terms' },
+      { name: 'Privacy Policy', href: '/privacy' },
     ]
   },
-  { name: 'CONTACT US', href: '#contact' },
+  { name: 'CONTACT US', href: '/contact' },
 ];
 
 export const Header = () => {
@@ -90,7 +90,7 @@ export const Header = () => {
           </div>
         </Link>
 
-        {/* Navigation Section - Rendered only after mount to prevent hydration mismatch */}
+        {/* Navigation Section */}
         <nav className="hidden lg:block">
           <ul className="flex items-center gap-1 xl:gap-2">
             {mounted && navLinks.map((link) => (
@@ -136,15 +136,17 @@ export const Header = () => {
 
         {/* Action Button Section */}
         <div className="hidden lg:flex items-center gap-4">
-           <Button className={cn(
-             "font-bold rounded-none h-11 px-8 transition-all",
-             isScrolled 
-               ? "bg-cta text-cta-foreground hover:bg-cta/90 shadow-lg" 
-               : "bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20"
-           )}>
-              <Quote className="w-3 h-3 mr-2" />
-              GET A QUOTE
-           </Button>
+           <Link href="/contact">
+             <Button className={cn(
+               "font-bold rounded-none h-11 px-8 transition-all",
+               isScrolled 
+                 ? "bg-cta text-cta-foreground hover:bg-cta/90 shadow-lg" 
+                 : "bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20"
+             )}>
+                <Quote className="w-3 h-3 mr-2" />
+                GET A QUOTE
+             </Button>
+           </Link>
         </div>
 
         {/* Mobile View Toggle */}
@@ -205,9 +207,11 @@ export const Header = () => {
             ))}
           </ul>
           <div className="mt-12">
-            <Button className="w-full bg-cta text-cta-foreground font-bold h-14 text-lg rounded-none shadow-xl shadow-cta/20">
-              GET A QUOTE
-            </Button>
+            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button className="w-full bg-cta text-cta-foreground font-bold h-14 text-lg rounded-none shadow-xl shadow-cta/20">
+                GET A QUOTE
+              </Button>
+            </Link>
           </div>
         </div>
       )}

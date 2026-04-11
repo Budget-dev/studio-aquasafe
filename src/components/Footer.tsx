@@ -14,51 +14,45 @@ import {
   Globe
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
 const footerLinks = [
   {
     title: "Company",
     links: [
-      { href: "#profile", label: "Our Profile" },
-      { href: "#advisor", label: "Knowledge Center" },
-      { href: "#clients", label: "Global Clients" },
-      { href: "#", label: "Manufacturing Unit" },
-      { href: "#", label: "Careers" },
-      { href: "#", label: "CSR Initiatives" },
+      { href: "/about", label: "Our Profile" },
+      { href: "/#advisor", label: "Knowledge Center" },
+      { href: "/#clients", label: "Global Clients" },
+      { href: "/about", label: "Manufacturing Unit" },
+      { href: "/contact", label: "Careers" },
     ],
   },
   {
     title: "Products",
     links: [
-      { href: "#products", label: "Domestic Purifiers" },
-      { href: "#products", label: "Commercial RO Plants" },
-      { href: "#products", label: "Sewage Treatment" },
-      { href: "#products", label: "Effluent Treatment" },
-      { href: "#products", label: "Spares & Components" },
-      { href: "#products", label: "Chemicals & Filters" },
+      { href: "/#products", label: "Domestic Purifiers" },
+      { href: "/#products", label: "Commercial RO Plants" },
+      { href: "/#products", label: "Sewage Treatment" },
+      { href: "/#products", label: "Effluent Treatment" },
+      { href: "/#products", label: "Spares & Components" },
     ],
   },
   {
     title: "Support",
     links: [
-      { href: "#contact", label: "Request a Quote" },
-      { href: "#contact", label: "Maintenance Plans" },
-      { href: "#", label: "Installation Guide" },
-      { href: "#", label: "Technical Support" },
-      { href: "#contact", label: "FAQs" },
-      { href: "#", label: "Report a Problem" },
+      { href: "/contact", label: "Request a Quote" },
+      { href: "/contact", label: "Maintenance Plans" },
+      { href: "/contact", label: "Installation Guide" },
+      { href: "/contact", label: "Technical Support" },
+      { href: "/contact", label: "FAQs" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { href: "#", label: "Terms & Conditions" },
-      { href: "#", label: "Privacy Policy" },
-      { href: "#", label: "Cookie Policy" },
-      { href: "#", label: "Quality Standards" },
-      { href: "#", label: "ISO Certifications" },
-      { href: "#", label: "Global Compliance" },
+      { href: "/terms", label: "Terms & Conditions" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Quality Standards" },
+      { href: "/terms", label: "ISO Certifications" },
     ],
   },
 ];
@@ -147,9 +141,11 @@ export const Footer = () => {
               <Globe className="w-4 h-4 text-primary" />
               <span>Worldwide Shipping</span>
             </div>
-            <Button className="bg-primary text-white font-bold h-10 rounded-none px-6">
-              DOWNLOAD CATALOG
-            </Button>
+            <Link href="/contact">
+              <Button className="bg-primary text-white font-bold h-10 rounded-none px-6">
+                GET A QUOTE
+              </Button>
+            </Link>
           </div>
         </div>
 
@@ -161,9 +157,9 @@ export const Footer = () => {
             &copy; {new Date().getFullYear()} Aqua Safe Water Technologies. All Rights Reserved.
           </p>
           <div className="flex gap-6 uppercase tracking-widest">
-            <Link href="#" className="hover:text-primary transition-colors">Privacy</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Terms</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Engineering</Link>
+            <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
+            <Link href="/about" className="hover:text-primary transition-colors">Engineering</Link>
           </div>
         </div>
       </div>
