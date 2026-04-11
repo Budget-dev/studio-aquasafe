@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowUpRight } from 'lucide-react';
@@ -40,7 +40,7 @@ export const SolutionsStrip = () => {
           {solutions.map((sol, idx) => {
             const img = PlaceHolderImages.find(p => p.id === sol.imageKey);
             return (
-              <Card key={idx} className="group overflow-hidden rounded-[2.5rem] border-none shadow-xl hover:shadow-2xl transition-all duration-500">
+              <Card key={idx} className="group overflow-hidden rounded-xl border-none shadow-xl hover:shadow-2xl transition-all duration-500">
                 <div className="relative h-64 overflow-hidden">
                    <Image 
                     src={img?.imageUrl || ''}
@@ -57,7 +57,7 @@ export const SolutionsStrip = () => {
                   <p className="text-muted-foreground text-sm leading-relaxed">
                     {sol.desc}
                   </p>
-                  <Button variant="ghost" className="p-0 h-auto text-primary font-bold hover:bg-transparent group-hover:text-secondary transition-colors">
+                  <Button variant="ghost" className="p-0 h-auto text-primary font-bold hover:bg-transparent group-hover:text-secondary transition-colors rounded-none">
                     LEARN MORE <ArrowUpRight className="ml-2 w-4 h-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                   </Button>
                 </CardContent>

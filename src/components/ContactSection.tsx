@@ -1,7 +1,7 @@
 "use client"
 
 import React from 'react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -25,9 +25,9 @@ export const ContactSection = () => {
         <div className="grid lg:grid-cols-3 gap-12">
           {/* Contact Details */}
           <div className="space-y-6">
-            <Card className="glass border-none rounded-3xl p-8 hover:shadow-xl transition-shadow">
+            <Card className="glass border-none rounded-xl p-8 hover:shadow-xl transition-shadow">
                <div className="flex items-center gap-4 mb-8">
-                  <div className="bg-primary/10 p-3 rounded-2xl">
+                  <div className="bg-primary/10 p-3 rounded-lg">
                     <MessageSquare className="w-6 h-6 text-primary" />
                   </div>
                   <div>
@@ -37,7 +37,7 @@ export const ContactSection = () => {
                </div>
                <div className="space-y-8">
                   <div className="flex gap-4">
-                    <div className="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 bg-secondary/10 rounded-md flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
@@ -46,7 +46,7 @@ export const ContactSection = () => {
                     </div>
                   </div>
                   <div className="flex gap-4">
-                    <div className="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 bg-secondary/10 rounded-md flex items-center justify-center shrink-0">
                       <Phone className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
@@ -55,7 +55,7 @@ export const ContactSection = () => {
                     </div>
                   </div>
                   <div className="flex gap-4">
-                    <div className="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 bg-secondary/10 rounded-md flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
@@ -67,7 +67,7 @@ export const ContactSection = () => {
             </Card>
             
             {/* Map Placeholder */}
-            <div className="w-full h-64 bg-muted rounded-3xl relative overflow-hidden group">
+            <div className="w-full h-64 bg-muted rounded-xl relative overflow-hidden group">
                <div className="absolute inset-0 bg-primary/10 flex items-center justify-center">
                   <p className="text-primary font-bold">Google Maps Placeholder</p>
                </div>
@@ -77,27 +77,27 @@ export const ContactSection = () => {
 
           {/* Contact Form */}
           <div className="lg:col-span-2">
-            <Card className="glass border-none rounded-3xl p-10 shadow-2xl relative overflow-hidden">
+            <Card className="glass border-none rounded-xl p-10 shadow-2xl relative overflow-hidden">
               <div className="absolute -top-12 -right-12 w-48 h-48 bg-accent/20 rounded-full blur-3xl" />
               <form className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
                 <div className="space-y-2">
                   <Label htmlFor="name" className="font-bold">Full Name</Label>
-                  <Input id="name" placeholder="John Doe" className="rounded-xl border-primary/20 h-12" />
+                  <Input id="name" placeholder="John Doe" className="rounded-md border-primary/20 h-12" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email" className="font-bold">Email Address</Label>
-                  <Input id="email" type="email" placeholder="john@example.com" className="rounded-xl border-primary/20 h-12" />
+                  <Input id="email" type="email" placeholder="john@example.com" className="rounded-md border-primary/20 h-12" />
                 </div>
                 <div className="md:col-span-2 space-y-2">
                   <Label htmlFor="subject" className="font-bold">Subject</Label>
-                  <Input id="subject" placeholder="Quote for Commercial RO Plant" className="rounded-xl border-primary/20 h-12" />
+                  <Input id="subject" placeholder="Quote for Commercial RO Plant" className="rounded-md border-primary/20 h-12" />
                 </div>
                 <div className="md:col-span-2 space-y-2">
                   <Label htmlFor="message" className="font-bold">Your Message</Label>
-                  <Textarea id="message" placeholder="How can we help you?" className="rounded-xl border-primary/20 min-h-[150px]" />
+                  <Textarea id="message" placeholder="How can we help you?" className="rounded-md border-primary/20 min-h-[150px]" />
                 </div>
                 <div className="md:col-span-2 pt-4">
-                  <Button size="lg" className="w-full bg-cta hover:bg-cta/90 text-cta-foreground font-bold h-14 rounded-xl text-lg shadow-lg shadow-cta/20">
+                  <Button size="lg" className="w-full bg-cta hover:bg-cta/90 text-cta-foreground font-bold h-14 rounded-md text-lg shadow-lg shadow-cta/20">
                     SEND MESSAGE <Send className="ml-2 w-5 h-5" />
                   </Button>
                 </div>

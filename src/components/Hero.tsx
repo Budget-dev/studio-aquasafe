@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, Droplets } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const Hero = () => {
@@ -27,9 +27,9 @@ export const Hero = () => {
 
       <div className="container mx-auto px-6 lg:px-12 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
         <div className="animate-fade-in-up space-y-8">
-          <Badge className="bg-accent/20 text-accent border-accent/30 px-4 py-1 rounded-full text-sm font-semibold tracking-wider">
+          <div className="inline-block bg-accent/20 text-accent border border-accent/30 px-4 py-1 rounded-md text-sm font-semibold tracking-wider uppercase">
             #1 RO PLANT MANUFACTURER IN INDIA
-          </Badge>
+          </div>
           
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-extrabold text-white leading-tight">
             Advanced <span className="text-secondary">Water Solutions</span> for a Thriving Future.
@@ -40,10 +40,10 @@ export const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold rounded-full px-8 h-14 text-lg">
+            <Button size="lg" className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold rounded-md px-8 h-14 text-lg">
               CONTACT US <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 font-bold rounded-full px-8 h-14 text-lg backdrop-blur-sm">
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 font-bold rounded-md px-8 h-14 text-lg backdrop-blur-sm">
               VIEW CATALOG
             </Button>
           </div>
@@ -68,8 +68,8 @@ export const Hero = () => {
 
         {/* Floating Feature Card */}
         <div className="hidden lg:block relative h-[500px]">
-           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 p-8 glass-dark rounded-3xl space-y-4 border border-white/20 animate-bounce duration-[4000ms]">
-              <div className="w-16 h-16 bg-cta rounded-2xl flex items-center justify-center mb-6">
+           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 p-8 glass-dark rounded-xl space-y-4 border border-white/20 animate-bounce duration-[4000ms]">
+              <div className="w-16 h-16 bg-cta rounded-lg flex items-center justify-center mb-6">
                 <Droplets className="w-8 h-8 text-cta-foreground" />
               </div>
               <h3 className="text-2xl font-bold text-white">Pure Water Guaranteed</h3>
@@ -91,5 +91,3 @@ export const Hero = () => {
     </section>
   );
 };
-
-import { Droplets } from 'lucide-react';

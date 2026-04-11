@@ -16,7 +16,7 @@ export const Footer = () => {
         {/* Brand Column */}
         <div className="space-y-6">
           <Link href="/" className="flex items-center gap-2">
-            <div className="bg-white p-2 rounded-xl">
+            <div className="bg-white p-2 rounded-sm">
               <Image 
                 src={logoUrl}
                 alt="Aqua Safe Water Technologies Logo"
@@ -31,29 +31,17 @@ export const Footer = () => {
           </p>
           <div className="flex items-center gap-4">
             {[Facebook, Twitter, Linkedin, Instagram].map((Icon, idx) => (
-              <Link key={idx} href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <Link key={idx} href="#" className="w-10 h-10 bg-white/5 rounded-sm flex items-center justify-center hover:bg-primary transition-colors">
                 <Icon className="w-5 h-5" />
               </Link>
             ))}
           </div>
         </div>
 
-        {/* Quick Links */}
-        <div className="space-y-6">
-          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Navigation</h4>
-          <ul className="space-y-3 text-sm text-white/70">
-            <li><Link href="#profile" className="hover:text-secondary transition-colors">About Company</Link></li>
-            <li><Link href="#products" className="hover:text-secondary transition-colors">Our Products</Link></li>
-            <li><Link href="#clients" className="hover:text-secondary transition-colors">Client Portfolio</Link></li>
-            <li><Link href="#advisor" className="hover:text-secondary transition-colors">Solution Advisor</Link></li>
-            <li><Link href="#contact" className="hover:text-secondary transition-colors">Contact Us</Link></li>
-          </ul>
-        </div>
-
         {/* Contact Info */}
-        <div className="space-y-6">
-          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Regional Presence</h4>
-          <ul className="space-y-4 text-sm text-white/70">
+        <div className="space-y-6 lg:col-span-2">
+          <h4 className="text-lg font-bold border-b border-white/10 pb-2 uppercase tracking-wider">Regional Presence</h4>
+          <ul className="grid md:grid-cols-2 gap-6 text-sm text-white/70">
             <li className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-secondary shrink-0" />
               <span>Plot No. 45, Industrial Area Phase II, <br />New Delhi, India - 110020</span>
@@ -71,11 +59,11 @@ export const Footer = () => {
 
         {/* Newsletter */}
         <div className="space-y-6">
-          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Updates</h4>
-          <p className="text-sm text-white/70">Subscribe for the latest in water technology and industrial solutions.</p>
+          <h4 className="text-lg font-bold border-b border-white/10 pb-2 uppercase tracking-wider">Updates</h4>
+          <p className="text-sm text-white/70">Subscribe for industrial solutions updates.</p>
           <div className="flex gap-2">
-            <Input className="bg-white/5 border-white/10 text-white rounded-lg h-10" placeholder="Email Address" />
-            <Button size="icon" className="bg-cta hover:bg-cta/90 shrink-0">
+            <Input className="bg-white/5 border-white/10 text-white rounded-sm h-10" placeholder="Email Address" />
+            <Button size="icon" className="bg-cta hover:bg-cta/90 shrink-0 rounded-sm">
                <Mail className="w-4 h-4 text-cta-foreground" />
             </Button>
           </div>

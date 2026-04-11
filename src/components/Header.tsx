@@ -51,7 +51,7 @@ export const Header = () => {
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Global Support</p>
                 <p className="text-sm font-bold text-primary">Technical Excellence</p>
              </div>
-             <Button className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold shadow-lg shadow-cta/20 rounded-full px-8">
+             <Button className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold shadow-lg shadow-cta/20 rounded-md px-8">
                 <Quote className="w-4 h-4 mr-2" />
                 GET A QUOTE
              </Button>
@@ -113,7 +113,7 @@ export const Header = () => {
               </li>
             ))}
             <li>
-              <Button className="w-full bg-cta text-cta-foreground font-bold h-12 text-lg rounded-full">
+              <Button className="w-full bg-cta text-cta-foreground font-bold h-12 text-lg rounded-md">
                 GET A QUOTE
               </Button>
             </li>
