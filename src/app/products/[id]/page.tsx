@@ -116,7 +116,7 @@ export default function ProductDetailsPage() {
     <div className="min-h-screen bg-[#F8FAFC]">
       <Header />
       
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8 pt-[92px] md:pt-[104px]">
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Sidebar */}
