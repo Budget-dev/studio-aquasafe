@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -65,7 +66,7 @@ export const Header = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center">
         {/* Logo and Brand Section */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="relative bg-white p-1 rounded-sm shadow-sm border border-accent/10">
+          <div className="relative bg-white p-1 rounded-none shadow-sm border border-accent/10">
             <Image 
               src={logoUrl}
               alt="Aqua Safe Logo"
@@ -101,7 +102,7 @@ export const Header = () => {
                       {link.name}
                       <ChevronDown className="ml-1 w-3 h-3 transition-transform group-hover/drop:rotate-180" />
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="rounded-sm border-none bg-white shadow-2xl min-w-[200px] mt-2">
+                    <DropdownMenuContent className="rounded-none border-none bg-white shadow-2xl min-w-[200px] mt-2">
                       {link.subLinks.map((sub) => (
                         <DropdownMenuItem key={sub.name} asChild className="focus:bg-primary/10 focus:text-primary cursor-pointer p-0">
                           <Link href={sub.href} className="block w-full py-3 px-4 text-[10px] font-bold uppercase tracking-wider">
@@ -134,7 +135,7 @@ export const Header = () => {
         {/* Action Button Section */}
         <div className="hidden lg:flex items-center gap-4">
            <Button className={cn(
-             "font-bold rounded-sm h-11 px-8 transition-all",
+             "font-bold rounded-none h-11 px-8 transition-all",
              isScrolled 
                ? "bg-cta text-cta-foreground hover:bg-cta/90 shadow-lg" 
                : "bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20"
@@ -202,7 +203,7 @@ export const Header = () => {
             ))}
           </ul>
           <div className="mt-12">
-            <Button className="w-full bg-cta text-cta-foreground font-bold h-14 text-lg rounded-sm shadow-xl shadow-cta/20">
+            <Button className="w-full bg-cta text-cta-foreground font-bold h-14 text-lg rounded-none shadow-xl shadow-cta/20">
               GET A QUOTE
             </Button>
           </div>

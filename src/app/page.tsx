@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { Logos3 } from '@/components/blocks/logos3';
@@ -68,7 +69,7 @@ export default function Home() {
               { icon: Globe, title: 'cost effective', desc: 'global reach' },
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-4 group">
-                <div className="bg-primary/5 p-3 rounded-sm group-hover:bg-primary/10 transition-colors">
+                <div className="bg-primary/5 p-3 rounded-none group-hover:bg-primary/10 transition-colors">
                   <item.icon className="w-6 h-6 text-primary" />
                 </div>
                 <div>
@@ -106,7 +107,7 @@ export default function Home() {
              With over 25 years of experience, we provide engineering excellence that transforms the future of water purification.
            </p>
            <div className="flex justify-center gap-4">
-              <button className="bg-cta text-cta-foreground font-bold px-10 py-4 rounded-sm shadow-2xl hover:bg-cta/90 transition-all text-lg uppercase">
+              <button className="bg-cta text-cta-foreground font-bold px-10 py-4 rounded-none shadow-2xl hover:bg-cta/90 transition-all text-lg uppercase">
                 GET A QUOTE
               </button>
            </div>
