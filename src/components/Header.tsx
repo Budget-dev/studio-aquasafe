@@ -14,45 +14,47 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+const navLinks = [
+  { name: 'HOME', href: '#home' },
+  { name: 'OUR PROFILE', href: '#profile' },
+  { 
+    name: 'PRODUCTS', 
+    href: '#products',
+    subLinks: [
+      { name: 'Domestic Products', href: '#products' },
+      { name: 'Commercial Products', href: '#products' },
+      { name: 'Spares and Components', href: '#products' },
+      { name: 'Filters and Chemicals', href: '#products' },
+    ]
+  },
+  { name: 'KNOWLEDGE CENTER', href: '#advisor' },
+  { name: 'CLIENTS', href: '#clients' },
+  { 
+    name: 'RESOURCES', 
+    href: '#contact',
+    subLinks: [
+      { name: 'News and Events', href: '#contact' },
+      { name: 'FAQs', href: '#contact' },
+      { name: 'Gallery', href: '#contact' },
+      { name: 'Testimonials', href: '#contact' },
+    ]
+  },
+  { name: 'CONTACT US', href: '#contact' },
+];
+
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const navLinks = [
-    { name: 'HOME', href: '#home' },
-    { name: 'OUR PROFILE', href: '#profile' },
-    { 
-      name: 'PRODUCTS', 
-      href: '#products',
-      subLinks: [
-        { name: 'Domestic Products', href: '#products' },
-        { name: 'Commercial Products', href: '#products' },
-        { name: 'Spares and Components', href: '#products' },
-        { name: 'Filters and Chemicals', href: '#products' },
-      ]
-    },
-    { name: 'KNOWLEDGE CENTER', href: '#advisor' },
-    { name: 'CLIENTS', href: '#clients' },
-    { 
-      name: 'RESOURCES', 
-      href: '#contact',
-      subLinks: [
-        { name: 'News and Events', href: '#contact' },
-        { name: 'FAQs', href: '#contact' },
-        { name: 'Gallery', href: '#contact' },
-        { name: 'Testimonials', href: '#contact' },
-      ]
-    },
-    { name: 'CONTACT US', href: '#contact' },
-  ];
 
   const logoUrl = "https://1234567890.sirv.com/aqua%20safe%20water%20logo.png";
 
@@ -88,10 +90,10 @@ export const Header = () => {
           </div>
         </Link>
 
-        {/* Navigation Section */}
+        {/* Navigation Section - Rendered only after mount to prevent hydration mismatch */}
         <nav className="hidden lg:block">
           <ul className="flex items-center gap-1 xl:gap-2">
-            {navLinks.map((link) => (
+            {mounted && navLinks.map((link) => (
               <li key={link.name}>
                 {link.subLinks ? (
                   <DropdownMenu>
@@ -155,7 +157,7 @@ export const Header = () => {
       </div>
 
       {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
+      {mounted && isMobileMenuOpen && (
         <div className="lg:hidden fixed inset-0 bg-white z-[60] pt-20 px-6 animate-in slide-in-from-right duration-300 overflow-y-auto">
           <div className="flex justify-between items-center mb-10 pb-4 border-b">
             <Link href="/" className="flex items-center gap-3" onClick={() => setIsMobileMenuOpen(false)}>
