@@ -1,16 +1,10 @@
-
 "use client"
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Droplets, Quote } from 'lucide-react';
+import Image from 'next/image';
+import { Menu, X, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { cn } from '@/lib/utils';
 
 export const Header = () => {
@@ -35,30 +29,29 @@ export const Header = () => {
     { name: 'CONTACT US', href: '#contact' },
   ];
 
+  const logoUrl = "https://1234567890.sirv.com/aqua%20safe%20water%20logo.png";
+
   return (
     <header className="relative w-full z-50">
-      {/* Main Header (Logo & Quote) */}
-      <div className="bg-white py-6 px-4 md:px-8 border-b">
+      {/* Main Header (Logo & CTA) */}
+      <div className="bg-white py-4 px-4 md:px-8 border-b">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2">
-            <div className="bg-primary p-2 rounded-xl">
-              <Droplets className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-xl md:text-2xl font-headline font-bold text-primary tracking-tight leading-none">
-                Aqua Safe <span className="text-secondary">Water Tech</span>
-              </h1>
-              <p className="text-[10px] md:text-xs text-muted-foreground font-medium italic">
-                Advanced Water Technologies in India
-              </p>
-            </div>
+            <Image 
+              src={logoUrl}
+              alt="Aqua Safe Water Technologies Logo"
+              width={180}
+              height={60}
+              className="h-12 w-auto object-contain"
+              priority
+            />
           </Link>
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-6">
              <div className="text-right">
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Global Support</p>
                 <p className="text-sm font-bold text-primary">Technical Excellence</p>
              </div>
-             <Button className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold shadow-lg shadow-cta/20 rounded-full px-6">
+             <Button className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold shadow-lg shadow-cta/20 rounded-full px-8">
                 <Quote className="w-4 h-4 mr-2" />
                 GET A QUOTE
              </Button>

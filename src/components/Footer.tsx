@@ -2,23 +2,29 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Droplets, Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
+import Image from 'next/image';
+import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 export const Footer = () => {
+  const logoUrl = "https://1234567890.sirv.com/aqua%20safe%20water%20logo.png";
+
   return (
-    <footer className="bg-deep-navy text-white pt-20 pb-10 overflow-hidden relative">
+    <footer className="bg-foreground text-white pt-20 pb-10 overflow-hidden relative">
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
         {/* Brand Column */}
         <div className="space-y-6">
           <Link href="/" className="flex items-center gap-2">
-            <div className="bg-primary p-2 rounded-xl">
-              <Droplets className="w-6 h-6 text-white" />
+            <div className="bg-white p-2 rounded-xl">
+              <Image 
+                src={logoUrl}
+                alt="Aqua Safe Water Technologies Logo"
+                width={150}
+                height={50}
+                className="h-10 w-auto object-contain"
+              />
             </div>
-            <h2 className="text-2xl font-headline font-bold tracking-tight">
-              Aqua Safe <span className="text-secondary">Water Tech</span>
-            </h2>
           </Link>
           <p className="text-white/60 text-sm leading-relaxed italic">
             "A Trusted Name in Water Solutions. Leading Commercial RO Plant Manufacturer providing state-of-the-art water purification systems globally."
@@ -34,19 +40,19 @@ export const Footer = () => {
 
         {/* Quick Links */}
         <div className="space-y-6">
-          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Quick Links</h4>
+          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Navigation</h4>
           <ul className="space-y-3 text-sm text-white/70">
-            <li><Link href="#" className="hover:text-secondary transition-colors">About Company</Link></li>
-            <li><Link href="#" className="hover:text-secondary transition-colors">Our Products</Link></li>
-            <li><Link href="#" className="hover:text-secondary transition-colors">Recent Projects</Link></li>
-            <li><Link href="#" className="hover:text-secondary transition-colors">Knowledge Center</Link></li>
-            <li><Link href="#" className="hover:text-secondary transition-colors">Customer Support</Link></li>
+            <li><Link href="#profile" className="hover:text-secondary transition-colors">About Company</Link></li>
+            <li><Link href="#products" className="hover:text-secondary transition-colors">Our Products</Link></li>
+            <li><Link href="#clients" className="hover:text-secondary transition-colors">Client Portfolio</Link></li>
+            <li><Link href="#advisor" className="hover:text-secondary transition-colors">Solution Advisor</Link></li>
+            <li><Link href="#contact" className="hover:text-secondary transition-colors">Contact Us</Link></li>
           </ul>
         </div>
 
         {/* Contact Info */}
         <div className="space-y-6">
-          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Contact Info</h4>
+          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Regional Presence</h4>
           <ul className="space-y-4 text-sm text-white/70">
             <li className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-secondary shrink-0" />
@@ -65,8 +71,8 @@ export const Footer = () => {
 
         {/* Newsletter */}
         <div className="space-y-6">
-          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Newsletter</h4>
-          <p className="text-sm text-white/70">Stay updated with the latest in water technology and eco-friendly solutions.</p>
+          <h4 className="text-lg font-bold border-b border-white/10 pb-2">Updates</h4>
+          <p className="text-sm text-white/70">Subscribe for the latest in water technology and industrial solutions.</p>
           <div className="flex gap-2">
             <Input className="bg-white/5 border-white/10 text-white rounded-lg h-10" placeholder="Email Address" />
             <Button size="icon" className="bg-cta hover:bg-cta/90 shrink-0">
@@ -77,7 +83,7 @@ export const Footer = () => {
       </div>
 
       <div className="container mx-auto px-6 mt-20 pt-10 border-t border-white/5 text-center text-white/40 text-xs">
-        <p>&copy; {new Date().getFullYear()} Aqua Safe Water Technologies. All Rights Reserved. Designed for Excellence.</p>
+        <p>&copy; {new Date().getFullYear()} Aqua Safe Water Technologies. All Rights Reserved. Engineered for Excellence.</p>
       </div>
     </footer>
   );
