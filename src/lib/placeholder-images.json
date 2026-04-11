@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Crystal clear water treatment facility background",
+      "imageUrl": "https://picsum.photos/seed/watertech1/1920/1080",
+      "imageHint": "water treatment"
+    },
+    {
+      "id": "zen-x-super",
+      "description": "ZEN-X SUPER RO Plant",
+      "imageUrl": "https://picsum.photos/seed/ro1/600/600",
+      "imageHint": "industrial filtration"
+    },
+    {
+      "id": "royal-pearl",
+      "description": "ROYAL PEARL Purifier",
+      "imageUrl": "https://picsum.photos/seed/ro2/600/600",
+      "imageHint": "water purifier"
+    },
+    {
+      "id": "proton-cloud",
+      "description": "PROTON+ CLOUD Water System",
+      "imageUrl": "https://picsum.photos/seed/ro3/600/600",
+      "imageHint": "smart water"
+    },
+    {
+      "id": "magna-max",
+      "description": "MAGNA MAX High Capacity Plant",
+      "imageUrl": "https://picsum.photos/seed/ro4/600/600",
+      "imageHint": "commercial factory"
+    },
+    {
+      "id": "solution-stp",
+      "description": "Compact Sewage Treatment Plant",
+      "imageUrl": "https://picsum.photos/seed/stp/800/600",
+      "imageHint": "wastewater plant"
+    },
+    {
+      "id": "solution-ro",
+      "description": "Commercial RO Plant",
+      "imageUrl": "https://picsum.photos/seed/rocom/800/600",
+      "imageHint": "commercial RO"
+    },
+    {
+      "id": "solution-etp",
+      "description": "Compact Effluent Treatment Plant",
+      "imageUrl": "https://picsum.photos/seed/etp/800/600",
+      "imageHint": "effluent plant"
+    }
+  ]
 }
