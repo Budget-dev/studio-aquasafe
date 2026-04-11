@@ -1,7 +1,9 @@
+
 "use client"
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -56,30 +58,32 @@ export const FeaturedProducts = () => {
           {products.map((product) => {
             const img = PlaceHolderImages.find(p => p.id === product.imageKey);
             return (
-              <Card key={product.id} className="border border-border/50 rounded-sm overflow-hidden flex flex-col items-center bg-white shadow-none transition-shadow p-4 text-center">
-                <div className="relative w-full aspect-[4/3] mb-8 overflow-hidden">
-                  <Image 
-                    src={img?.imageUrl || ''}
-                    alt={product.name}
-                    fill
-                    className="object-contain"
-                    data-ai-hint={img?.imageHint}
-                  />
-                </div>
-                
-                <div className="space-y-1 mb-8 flex-1">
-                  <h4 className="text-lg font-bold text-foreground lowercase tracking-tight">{product.name}</h4>
-                  <p className="text-xs font-bold text-green-600">
-                    {product.tag}
-                  </p>
-                </div>
+              <Link key={product.id} href={`/products/${product.id}`} className="group">
+                <Card className="border border-border/50 rounded-sm overflow-hidden flex flex-col items-center bg-white shadow-none transition-all hover:shadow-lg p-4 text-center h-full">
+                  <div className="relative w-full aspect-[4/3] mb-8 overflow-hidden">
+                    <Image 
+                      src={img?.imageUrl || ''}
+                      alt={product.name}
+                      fill
+                      className="object-contain transition-transform group-hover:scale-105"
+                      data-ai-hint={img?.imageHint}
+                    />
+                  </div>
+                  
+                  <div className="space-y-1 mb-8 flex-1">
+                    <h4 className="text-lg font-bold text-foreground lowercase tracking-tight">{product.name}</h4>
+                    <p className="text-xs font-bold text-green-600">
+                      {product.tag}
+                    </p>
+                  </div>
 
-                <div className="w-full">
-                  <Button className="w-full bg-black hover:bg-zinc-900 text-white font-bold rounded-sm h-11 text-sm">
-                    From ₹{product.price}
-                  </Button>
-                </div>
-              </Card>
+                  <div className="w-full">
+                    <Button className="w-full bg-black hover:bg-zinc-900 text-white font-bold rounded-sm h-11 text-sm">
+                      From ₹{product.price}
+                    </Button>
+                  </div>
+                </Card>
+              </Link>
             );
           })}
         </div>
