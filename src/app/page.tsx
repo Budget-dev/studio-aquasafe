@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { FeaturedProducts } from '@/components/FeaturedProducts';
@@ -10,7 +11,7 @@ import { Droplets, Shield, Globe, Award } from 'lucide-react';
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen pt-[72px] md:pt-[84px]">
       <Header />
       <Hero />
       
