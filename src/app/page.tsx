@@ -1,4 +1,3 @@
-
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { Logos3 } from '@/components/blocks/logos3';
@@ -16,7 +15,7 @@ const clientLogos = {
     {
       id: "logo-1",
       description: "HYDRO PURE SOLUTIONS",
-      image: "https://www.shadcnblocks.com/images/block/logos/astro.svg",
+      image: "https://www.shadcnblocks.com/images/block/logos/tailwind.svg", // Eco Water Systems logo style as requested
     },
     {
       id: "logo-2",
@@ -36,7 +35,7 @@ const clientLogos = {
     {
       id: "logo-5",
       description: "CRYSTAL TECH PURITY",
-      image: "https://www.shadcnblocks.com/images/block/logos/vercel.svg",
+      image: "https://www.shadcnblocks.com/images/block/logos/tailwind.svg", // Eco Water Systems logo style as requested
     },
     {
       id: "logo-6",
@@ -86,7 +85,9 @@ export default function Home() {
         <FeaturedProducts />
       </section>
 
-      <SolutionsStrip />
+      <section id="solutions">
+        <SolutionsStrip />
+      </section>
       
       <StatsCounter />
 
