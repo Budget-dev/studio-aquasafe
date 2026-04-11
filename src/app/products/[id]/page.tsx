@@ -1,10 +1,9 @@
-
 "use client"
 
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -55,6 +54,7 @@ const sidebarMenu = [
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
+  const router = useRouter();
   
   const productData = {
     'zen-x-super': {
@@ -110,8 +110,6 @@ export default function ProductDetailsPage() {
 
   const product = (productData as any)[id as string] || productData['zen-x-super'];
   const mainImage = PlaceHolderImages.find(img => img.id === product.imageKey);
-  
-  // Get other product images for the gallery
   const galleryImages = PlaceHolderImages.filter(img => img.id !== product.imageKey && ['zen-x-super', 'royal-pearl', 'proton-cloud', 'magna-max'].includes(img.id));
   const videoUrl = "https://1234567890.sirv.com/456378_Water_Lake_1920x1080.mp4";
 
@@ -119,7 +117,7 @@ export default function ProductDetailsPage() {
     <div className="min-h-screen bg-[#F8FAFC]">
       <Header />
       
-      <div className="container mx-auto px-4 py-8 pt-[92px] md:pt-[104px]">
+      <div className="container mx-auto px-4 py-8 pt-[92px] md:pt-[114px]">
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Sidebar */}
@@ -198,7 +196,10 @@ export default function ProductDetailsPage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <Button className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded-none shadow-xl shadow-primary/20 uppercase tracking-widest">
+                  <Button 
+                    onClick={() => router.push('/checkout')}
+                    className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded-none shadow-xl shadow-primary/20 uppercase tracking-widest"
+                  >
                     BUY NOW
                   </Button>
                   <Button variant="outline" className="flex-1 border-primary/20 hover:bg-primary/5 text-primary font-bold h-14 rounded-none uppercase tracking-widest">
@@ -239,7 +240,7 @@ export default function ProductDetailsPage() {
               </div>
             </div>
 
-            {/* Product Media Section - Official Video and Gallery */}
+            {/* Product Media Section */}
             <div className="pt-12 space-y-12">
               <div className="space-y-6">
                 <h3 className="text-2xl font-headline font-black uppercase tracking-tight text-foreground border-l-4 border-primary pl-4">
@@ -248,47 +249,30 @@ export default function ProductDetailsPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {/* Video Section */}
                   <Card className="relative aspect-video rounded-none overflow-hidden bg-zinc-900 border-none shadow-2xl">
-                    <video 
-                      className="w-full h-full object-cover"
-                      controls
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                    >
+                    <video className="w-full h-full object-cover" controls muted loop playsInline>
                       <source src={videoUrl} type="video/mp4" />
-                      Your browser does not support the video tag.
                     </video>
                   </Card>
 
-                  {/* Additional Images / Technical Views */}
+                  {/* Additional Images */}
                   <div className="grid grid-cols-2 gap-4">
                     {galleryImages.map((img, i) => (
                       <Card key={i} className="relative aspect-square rounded-none overflow-hidden border-none bg-white p-4 shadow-sm group">
-                        <Image 
-                          src={img.imageUrl}
-                          alt={`Technical View ${i}`}
-                          fill
-                          className="object-contain p-4 group-hover:scale-110 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                        <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Badge className="bg-primary/90 rounded-none text-[8px] uppercase tracking-widest font-bold">View Model</Badge>
-                        </div>
+                        <Image src={img.imageUrl} alt="view" fill className="object-contain p-4 group-hover:scale-110 transition-transform duration-500" />
                       </Card>
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* Manufacturing Details Strip */}
+              {/* Manufacturing Details */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Card className="p-6 bg-white border-none rounded-none shadow-sm space-y-3 border-l-2 border-primary">
                    <div className="w-10 h-10 bg-primary/10 rounded-none flex items-center justify-center">
                      <ShieldCheck className="text-primary w-5 h-5" />
                    </div>
                    <h5 className="font-black text-xs uppercase tracking-[0.2em] text-primary">Quality Certified</h5>
-                   <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed">Certified ISO 9001:2015 standards for industrial excellence and safety.</p>
+                   <p className="text-[10px] font-bold text-muted-foreground uppercase leading-relaxed">Certified ISO 9001:2015 standards for industrial excellence.</p>
                 </Card>
                 <Card className="p-6 bg-white border-none rounded-none shadow-sm space-y-3 border-l-2 border-primary">
                    <div className="w-10 h-10 bg-primary/10 rounded-none flex items-center justify-center">
