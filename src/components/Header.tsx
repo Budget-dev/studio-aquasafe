@@ -1,8 +1,9 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Phone, Mail, ChevronDown, Menu, X, Droplets, Quote } from 'lucide-react';
+import { ChevronDown, Menu, X, Droplets, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -36,34 +37,8 @@ export const Header = () => {
 
   return (
     <header className="relative w-full z-50">
-      {/* Top Bar */}
-      <div className="bg-primary text-white py-2 px-4 md:px-8 flex justify-between items-center text-xs md:text-sm">
-        <div className="flex items-center gap-4 md:gap-6">
-          <div className="flex items-center gap-1">
-            <Phone className="w-3 h-3 text-accent" />
-            <span>+91 98765 43210</span>
-          </div>
-          <div className="hidden md:flex items-center gap-1">
-            <Mail className="w-3 h-3 text-accent" />
-            <span>info@aquasafewater.com</span>
-          </div>
-        </div>
-        <div className="flex items-center gap-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1 hover:text-accent transition-colors outline-none">
-              Quick Links <ChevronDown className="w-3 h-3" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem>Service Request</DropdownMenuItem>
-              <DropdownMenuItem>Partner Program</DropdownMenuItem>
-              <DropdownMenuItem>Careers</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </div>
-
       {/* Main Header (Logo & Quote) */}
-      <div className="bg-white py-4 px-4 md:px-8 border-b">
+      <div className="bg-white py-6 px-4 md:px-8 border-b">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2">
             <div className="bg-primary p-2 rounded-xl">
@@ -81,7 +56,7 @@ export const Header = () => {
           <div className="hidden lg:flex items-center gap-4">
              <div className="text-right">
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Global Support</p>
-                <p className="text-sm font-bold text-primary">24/7 Service Hotline</p>
+                <p className="text-sm font-bold text-primary">Technical Excellence</p>
              </div>
              <Button className="bg-cta hover:bg-cta/90 text-cta-foreground font-bold shadow-lg shadow-cta/20 rounded-full px-6">
                 <Quote className="w-4 h-4 mr-2" />
@@ -100,7 +75,7 @@ export const Header = () => {
       {/* Sticky Navigation */}
       <nav className={cn(
         "hidden lg:block w-full transition-all duration-300",
-        isScrolled ? "fixed top-0 shadow-xl bg-white/80 backdrop-blur-md" : "bg-cta relative"
+        isScrolled ? "fixed top-0 shadow-xl bg-white/90 backdrop-blur-md" : "bg-primary relative"
       )}>
         <div className="max-w-7xl mx-auto px-8">
           <ul className="flex items-center justify-between">
@@ -109,8 +84,10 @@ export const Header = () => {
                 <Link 
                   href={link.href}
                   className={cn(
-                    "block py-4 px-2 text-sm font-bold tracking-wide transition-all border-b-2 border-transparent hover:border-white/50",
-                    isScrolled ? "text-primary hover:text-secondary border-primary/20" : "text-cta-foreground hover:bg-white/10"
+                    "block py-4 px-2 text-sm font-bold tracking-wide transition-all border-b-2 border-transparent",
+                    isScrolled 
+                      ? "text-primary hover:text-secondary border-primary/20" 
+                      : "text-white hover:text-accent hover:border-white/50"
                   )}
                 >
                   {link.name}
