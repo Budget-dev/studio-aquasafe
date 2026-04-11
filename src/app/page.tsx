@@ -14,32 +14,32 @@ const clientLogos = {
   logos: [
     {
       id: "logo-1",
-      description: "HYDRO PURE",
+      description: "HYDRO PURE SOLUTIONS",
       image: "https://www.shadcnblocks.com/images/block/logos/astro.svg",
     },
     {
       id: "logo-2",
-      description: "OCEANIC FLOW",
+      description: "OCEANIC FLOW TECH",
       image: "https://www.shadcnblocks.com/images/block/logos/figma.svg",
     },
     {
       id: "logo-3",
-      description: "AQUA SYSTEMS",
+      description: "AQUA SYSTEMS GLOBAL",
       image: "https://www.shadcnblocks.com/images/block/logos/nextjs.svg",
     },
     {
       id: "logo-4",
-      description: "BLUE WAVE",
+      description: "BLUE WAVE INDUSTRIAL",
       image: "https://www.shadcnblocks.com/images/block/logos/supabase.svg",
     },
     {
       id: "logo-5",
-      description: "CRYSTAL TECH",
+      description: "CRYSTAL TECH PURITY",
       image: "https://www.shadcnblocks.com/images/block/logos/vercel.svg",
     },
     {
       id: "logo-6",
-      description: "ECO WATER",
+      description: "ECO WATER SYSTEMS",
       image: "https://www.shadcnblocks.com/images/block/logos/tailwind.svg",
     },
   ],
@@ -49,9 +49,13 @@ export default function Home() {
   return (
     <main className="min-h-screen pt-[72px] md:pt-[84px]">
       <Header />
-      <Hero />
+      <section id="home">
+        <Hero />
+      </section>
       
-      <Logos3 {...clientLogos} />
+      <section id="clients">
+        <Logos3 {...clientLogos} />
+      </section>
 
       {/* Features Strip */}
       <section className="bg-white py-12 border-b border-accent/20">
@@ -77,13 +81,17 @@ export default function Home() {
         </div>
       </section>
 
-      <FeaturedProducts />
+      <section id="products">
+        <FeaturedProducts />
+      </section>
 
       <SolutionsStrip />
       
       <StatsCounter />
 
-      <SolutionAdvisor />
+      <section id="advisor">
+        <SolutionAdvisor />
+      </section>
 
       {/* Milestone/Trust Section */}
       <section id="profile" className="py-24 bg-primary relative overflow-hidden">
@@ -105,7 +113,9 @@ export default function Home() {
         </div>
       </section>
 
-      <ContactSection />
+      <section id="contact">
+        <ContactSection />
+      </section>
       
       <Footer />
     </main>

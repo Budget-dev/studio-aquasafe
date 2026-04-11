@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -20,35 +19,35 @@ export const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'HOME', href: '/' },
+    { name: 'HOME', href: '#home' },
     { name: 'OUR PROFILE', href: '#profile' },
     { 
       name: 'PRODUCTS', 
       href: '#products',
       subLinks: [
-        { name: 'Domestic Products', href: '#domestic' },
-        { name: 'Commercial Products', href: '#commercial' },
-        { name: 'Spares and Components', href: '#spares' },
-        { name: 'Filters and Chemicals', href: '#chemicals' },
+        { name: 'Domestic Products', href: '#products' },
+        { name: 'Commercial Products', href: '#products' },
+        { name: 'Spares and Components', href: '#products' },
+        { name: 'Filters and Chemicals', href: '#products' },
       ]
     },
-    { name: 'KNOWLEDGE CENTER', href: '#knowledge' },
+    { name: 'KNOWLEDGE CENTER', href: '#advisor' },
     { name: 'CLIENTS', href: '#clients' },
     { 
       name: 'RESOURCES', 
-      href: '#resources',
+      href: '#contact',
       subLinks: [
-        { name: 'News and Events', href: '#news' },
-        { name: 'FAQs', href: '#faqs' },
-        { name: 'Gallery', href: '#gallery' },
-        { name: 'Testimonials', href: '#testimonials' },
+        { name: 'News and Events', href: '#contact' },
+        { name: 'FAQs', href: '#contact' },
+        { name: 'Gallery', href: '#contact' },
+        { name: 'Testimonials', href: '#contact' },
       ]
     },
     { name: 'CONTACT US', href: '#contact' },
@@ -58,10 +57,10 @@ export const Header = () => {
 
   return (
     <header className={cn(
-      "fixed top-0 w-full z-50 transition-all duration-300 border-b",
+      "fixed top-0 w-full z-50 transition-all duration-500 border-b",
       isScrolled 
-        ? "bg-primary border-primary py-2 shadow-lg" 
-        : "bg-white border-accent/20 py-3"
+        ? "bg-primary border-primary py-2 shadow-xl" 
+        : "bg-white border-accent/20 py-4"
     )}>
       <div className="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center">
         {/* Logo and Brand Section */}
@@ -72,17 +71,17 @@ export const Header = () => {
               alt="Aqua Safe Logo"
               width={50}
               height={50}
-              className="h-10 md:h-11 w-auto object-contain"
+              className="h-10 md:h-12 w-auto object-contain"
               priority
             />
           </div>
           <div className="hidden sm:flex flex-col leading-[1.1]">
             <span className={cn(
-              "text-lg font-headline font-black tracking-tighter transition-colors",
+              "text-xl font-headline font-black tracking-tighter transition-colors",
               isScrolled ? "text-white" : "text-primary"
             )}>AQUA SAFE</span>
             <span className={cn(
-              "text-[8px] font-bold uppercase tracking-[0.2em] transition-colors",
+              "text-[9px] font-bold uppercase tracking-[0.2em] transition-colors",
               isScrolled ? "text-white/70" : "text-muted-foreground"
             )}>WATER TECHNOLOGIES</span>
           </div>
@@ -135,9 +134,9 @@ export const Header = () => {
         {/* Action Button Section */}
         <div className="hidden lg:flex items-center gap-4">
            <Button className={cn(
-             "font-bold rounded-sm h-10 px-6 transition-all",
+             "font-bold rounded-sm h-11 px-8 transition-all",
              isScrolled 
-               ? "bg-cta text-cta-foreground hover:bg-cta/90 shadow-lg shadow-black/20" 
+               ? "bg-cta text-cta-foreground hover:bg-cta/90 shadow-lg" 
                : "bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20"
            )}>
               <Quote className="w-3 h-3 mr-2" />

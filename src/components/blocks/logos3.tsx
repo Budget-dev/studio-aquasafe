@@ -22,9 +22,9 @@ export const Logos3 = ({ heading, logos }: Logos3Props) => {
         <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-10">
           {heading}
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 opacity-50 grayscale transition-all">
+        <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 transition-all">
           {logos.map((logo) => (
-            <div key={logo.id} className="flex flex-col items-center gap-2 group hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+            <div key={logo.id} className="flex flex-col items-center gap-2 group hover:scale-105 transition-all duration-300">
               <div className="relative h-8 w-32">
                 <Image
                   src={logo.image}
