@@ -9,26 +9,26 @@
     {
       "id": "zen-x-super",
       "description": "ZEN-X SUPER RO Plant",
-      "imageUrl": "https://picsum.photos/seed/ro1/600/600",
-      "imageHint": "industrial filtration"
+      "imageUrl": "https://1234567890.sirv.com/1_1.jpg",
+      "imageHint": "industrial RO"
     },
     {
       "id": "royal-pearl",
-      "description": "ROYAL PEARL Purifier",
-      "imageUrl": "https://picsum.photos/seed/ro2/600/600",
-      "imageHint": "water purifier"
+      "description": "ROYAL PEARL Tap Purifier",
+      "imageUrl": "https://1234567890.sirv.com/1_2.jpg",
+      "imageHint": "water tap"
     },
     {
       "id": "proton-cloud",
-      "description": "PROTON+ CLOUD Water System",
-      "imageUrl": "https://picsum.photos/seed/ro3/600/600",
-      "imageHint": "smart water"
+      "description": "PROTON+ CLOUD System",
+      "imageUrl": "https://1234567890.sirv.com/2.jpg",
+      "imageHint": "filtration system"
     },
     {
       "id": "magna-max",
-      "description": "MAGNA MAX High Capacity Plant",
-      "imageUrl": "https://picsum.photos/seed/ro4/600/600",
-      "imageHint": "commercial factory"
+      "description": "MAGNA MAX High Capacity",
+      "imageUrl": "https://1234567890.sirv.com/3.jpg",
+      "imageHint": "commercial plant"
     },
     {
       "id": "solution-stp",
