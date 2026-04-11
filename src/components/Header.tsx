@@ -45,7 +45,7 @@ export const Header = () => {
           </div>
           <div className="hidden md:flex items-center gap-1">
             <Mail className="w-3 h-3 text-accent" />
-            <span>info@aquapulsesolutions.com</span>
+            <span>info@aquasafewater.com</span>
           </div>
         </div>
         <div className="flex items-center gap-4">
@@ -71,10 +71,10 @@ export const Header = () => {
             </div>
             <div>
               <h1 className="text-xl md:text-2xl font-headline font-bold text-primary tracking-tight leading-none">
-                AquaPulse <span className="text-secondary">Solutions</span>
+                Aqua Safe <span className="text-secondary">Water Tech</span>
               </h1>
               <p className="text-[10px] md:text-xs text-muted-foreground font-medium italic">
-                Commercial RO Plant Manufacturer in India
+                Advanced Water Technologies in India
               </p>
             </div>
           </Link>

@@ -63,7 +63,7 @@ export const SolutionAdvisor = () => {
               Water <span className="text-secondary">Solution Advisor</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Not sure which system fits your needs? Let our AI analyze your requirements and recommend the perfect setup from AquaPulse.
+              Not sure which system fits your needs? Let our AI analyze your requirements and recommend the perfect setup from Aqua Safe.
             </p>
           </div>
 

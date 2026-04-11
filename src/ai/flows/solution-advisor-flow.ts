@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview An AI-powered solution advisor that recommends water treatment products or systems from AquaPulse Solutions.
+ * @fileOverview An AI-powered solution advisor that recommends water treatment products or systems from Aqua Safe Water Technologies.
  *
  * - solutionAdvisor - A function that handles the water treatment solution recommendation process.
  * - SolutionAdvisorInput - The input type for the solutionAdvisor function.
@@ -35,7 +35,7 @@ const SolutionAdvisorOutputSchema = z.object({
       z.object({
         productName: z
           .string()
-          .describe('The name of the recommended AquaPulse Solutions product or system.'),
+          .describe('The name of the recommended Aqua Safe Water Technologies product or system.'),
         description: z
           .string()
           .describe('A brief description of the recommended product or system.'),
@@ -60,14 +60,14 @@ const prompt = ai.definePrompt({
   name: 'solutionAdvisorPrompt',
   input: {schema: SolutionAdvisorInputSchema},
   output: {schema: SolutionAdvisorOutputSchema},
-  prompt: `You are an AI-powered solution advisor for AquaPulse Solutions, a leading water technology brand. Your goal is to provide tailored recommendations for water treatment products or systems based on the user's specific requirements.
+  prompt: `You are an AI-powered solution advisor for Aqua Safe Water Technologies, a leading water technology brand. Your goal is to provide tailored recommendations for water treatment products or systems based on the user's specific requirements.
 
 Consider the following information provided by the user:
 Water Source: {{{waterSource}}}
 Application: {{{application}}}
 Specific Needs: {{{specificNeeds}}}
 
-Based on these details, recommend the most suitable water treatment products or systems from AquaPulse Solutions. Your recommendations should be practical, effective, and directly address the user's stated needs. Focus on products or solution types that AquaPulse Solutions offers, such as:
+Based on these details, recommend the most suitable water treatment products or systems from Aqua Safe Water Technologies. Your recommendations should be practical, effective, and directly address the user's stated needs. Focus on products or solution types that Aqua Safe Water Technologies offers, such as:
 - Featured products: ZEN-X SUPER, ROYAL PEARL, PROTON+ CLOUD, MAGNA MAX
 - Solutions: Compact Sewage Treatment Plant, Commercial RO Plant, Compact Effluent Treatment Plant
 

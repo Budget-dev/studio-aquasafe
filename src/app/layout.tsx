@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'AquaPulse Solutions | Advanced Water Technologies',
-  description: 'Leading Commercial RO Plant Manufacturer in India, providing innovative water treatment solutions.',
+  title: 'Aqua Safe Water Technologies | Advanced Water Solutions',
+  description: 'Leading Commercial RO Plant Manufacturer in India, providing innovative water treatment solutions with Aqua Safe technologies.',
 };
 
 export default function RootLayout({

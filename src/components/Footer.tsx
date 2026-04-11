@@ -17,7 +17,7 @@ export const Footer = () => {
               <Droplets className="w-6 h-6 text-white" />
             </div>
             <h2 className="text-2xl font-headline font-bold tracking-tight">
-              AquaPulse <span className="text-secondary">Solutions</span>
+              Aqua Safe <span className="text-secondary">Water Tech</span>
             </h2>
           </Link>
           <p className="text-white/60 text-sm leading-relaxed italic">
@@ -58,7 +58,7 @@ export const Footer = () => {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="w-5 h-5 text-secondary shrink-0" />
-              <span>sales@aquapulse.com</span>
+              <span>sales@aquasafewater.com</span>
             </li>
           </ul>
         </div>
@@ -77,7 +77,7 @@ export const Footer = () => {
       </div>
 
       <div className="container mx-auto px-6 mt-20 pt-10 border-t border-white/5 text-center text-white/40 text-xs">
-        <p>&copy; {new Date().getFullYear()} AquaPulse Solutions. All Rights Reserved. Designed for Excellence.</p>
+        <p>&copy; {new Date().getFullYear()} Aqua Safe Water Technologies. All Rights Reserved. Designed for Excellence.</p>
       </div>
     </footer>
   );
